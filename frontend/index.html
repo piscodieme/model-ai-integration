@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat IA</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+        #chat { background: white; padding: 15px; height: 400px; overflow-y: auto; }
+        .user { color: blue; }
+        .ai { color: green; }
+        input { width: 80%; padding: 10px; }
+        button { padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>💬 Pisco IA test</h2>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="Votre message..." />
+<button type = 'submit' onclick="send()">Envoyer</button>
+
+<script>
+async function send() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const userMsg = input.value;
+    chat.innerHTML += `<p class="user"><b>Moi :</b> ${userMsg}</p>`;
+    input.value = "";
+
+    const res = await fetch("http://localhost:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMsg })
+    });
+
+    const data = await res.json();
+    chat.innerHTML += `<p class="ai"><b>IA :</b> ${data.reply}</p>`;
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
